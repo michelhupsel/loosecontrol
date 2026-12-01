@@ -16,8 +16,15 @@ static func get_level(n: int) -> Dictionary:
 			gates.append(_gate(rng, 535.0, 330.0, t, n, false))
 		else:
 			gates.append(_gate(rng, 360.0, 260.0, t, n, n >= 3))
+	var turrets: Array = []
+	var turret_count := 0 if n < 6 else (1 if n < 11 else 2)
+	for k in turret_count:
+		turrets.append({"x": 62.0 if k % 2 == 0 else 658.0, "t": 0.1 + 0.5 * k, "hp": 12 + n * 3})
 	return {
 		"number": n,
+		"theme": int((n - 1) / 5) % 4,
+		"turrets": turrets,
+		"runner_chance": clampf((n - 2) * 0.05, 0.0, 0.3) if n >= 3 else 0.0,
 		"boss": boss,
 		"tower_hp": tower_hp,
 		"spawn_interval": maxf(0.9, 2.4 - n * 0.1),
